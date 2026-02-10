@@ -312,6 +312,7 @@ reviews(job_id, reviewer_id, rating, comment)
 ---
 
 ## Project Structure (Clean Architecture – v1)
+```
 san3a-backend/
 ├── cmd/
 │   └── api/
@@ -332,6 +333,7 @@ san3a-backend/
 ├── .env
 ├── go.mod
 └── README.md
+```
 
 
 ---
