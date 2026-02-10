@@ -3,9 +3,6 @@
 
 > **San3a** is a service marketplace platform connecting clients with skilled hand workers (electricians, builders, cleaners, plumbers, and laborers).
 > Think **Upwork**, but localized for **on‑ground manual work**, starting in **Egypt 🇪🇬** with planned expansion to **Saudi Arabia 🇸🇦**.
-
-This document describes the **system design**, **architecture**, and **engineering decisions** behind San3a from a **senior system design & tech lead perspective**.
-
 ---
 
 ## 📌 Vision & Goals
@@ -258,11 +255,11 @@ reviews(job_id, reviewer_id, rating, comment)
 
 ---
 
-## 🧰 Tech Stack Recommendation
+## 🧰 Tech Stack
 
 ### Backend
 
-* Go (Gin / Fiber) **or** Node.js (NestJS)
+* Go (Gin )
 * Clean Architecture
 
 ### Database
@@ -272,10 +269,9 @@ reviews(job_id, reviewer_id, rating, comment)
 
 ### Realtime
 
-* WebSocket or Firebase
+* WebSocket
 
 ### Infrastructure
-
 * Docker
 * Nginx
 * Cloud provider (AWS / GCP)
@@ -284,7 +280,6 @@ reviews(job_id, reviewer_id, rating, comment)
 ---
 
 ## 🔒 Security & Abuse Prevention
-
 * Rate limiting (job posting, applications)
 * Escrow payments
 * Worker verification
@@ -316,12 +311,39 @@ reviews(job_id, reviewer_id, rating, comment)
 
 ---
 
+## Project Structure (Clean Architecture – v1)
+san3a-backend/
+├── cmd/
+│   └── api/
+│       └── main.go
+│
+├── internal/
+│   ├── config/
+│   │   └── config.go
+│   │
+│   ├── domain/          # entities (pure business)
+│   ├── usecase/         # business logic
+│   ├── repository/      # interfaces
+│   ├── infrastructure/  # db, redis, external services
+│   └── delivery/        # http, grpc
+│
+├── pkg/                 # reusable packages (optional)
+│
+├── .env
+├── go.mod
+└── README.md
+
+
+---
+
 ## 🧠 Tech Lead Notes
 
 * Start simple, validate fast
-* Optimize for trust before scale
-* Modularize early, split services later
+* Optimise for trust before scale
+* Modularise early, split services later
 * Payments & verification are core trust pillars
+
+
 
 ---
 
