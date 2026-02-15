@@ -2,7 +2,7 @@
 
 This project follows Clean Architecture with Go and Gin.
 
-## Structure
+## 1.1-Structure
 ```
 san3a-backend/
 ├── cmd/
@@ -19,7 +19,7 @@ san3a-backend/
 │   ├── infrastructure/  # db, redis, external services
 │   └── delivery/        # http, grpc
 │
-├── pkg/                 # reusable packages (optional)
+├── pkg/                 # reusable packages
 │
 ├── .env
 ├── go.mod
@@ -27,6 +27,10 @@ san3a-backend/
 ```
 
 
+## 1.2-Error && Logger Handler 
+    * Implement centralized error handling and structured logging  middleware for HTTP requests.
+    * Refactor router and main setup to integrate new logger and error handler.
+    * Enhance codebase observability and maintainability with reusable middleware components.
 
 ## Setup
 
