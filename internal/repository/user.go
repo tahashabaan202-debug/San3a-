@@ -1,8 +1,9 @@
 package repository
 
 import (
-	"database/sql"
 	"san3a/internal/domain"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // Example repository interface
@@ -13,11 +14,11 @@ type IUserRepository interface {
 
 type userRepository struct {
 	// Add database connection or other dependencies here
-	db *sql.DB
+	db *pgxpool.Pool
 }
 	
 
-func NewUserRepository(db *sql.DB) IUserRepository {
+func NewUserRepository(db *pgxpool.Pool) IUserRepository {
 	return &userRepository{
 		db: db,
 	}

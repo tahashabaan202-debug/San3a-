@@ -29,7 +29,7 @@ type DatabaseConfig struct {
 	Port     string
 	User     string
 	Password string
-	DBName   string
+	Name   string
 	Driver   string
 }
 
@@ -62,8 +62,8 @@ func LoadConfig() *Config {
 			Host:     getEnv("DB_HOST", "localhost"),
 			Port:     getEnv("DB_PORT", "5432"),
 			User:     getEnv("DB_USER", "postgres"),
-			Password: getEnv("DB_PASSWORD", "password"),
-			DBName:   getEnv("DB_NAME", "day7_db"),
+			Password: getEnv("DB_PASSWORD", "12345678"),
+			Name:   getEnv("DB_NAME", "san3a"),
 			Driver:   getEnv("DB_DRIVER", "postgres"),
 		},
 		Server: ServerConfig{
